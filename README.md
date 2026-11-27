@@ -81,23 +81,6 @@ Le notebook 04 initialise une table `orders_by_city` vide. Pour cette première 
 
 Importer `dashboards/retail.lvdash.json` dans les dashboards Databricks, choisir un SQL warehouse et exécuter les deux datasets. Vérifier les résultats, puis publier le dashboard. Relever son ID et celui du SQL warehouse pour la configuration du job.
 
-### 4. Déployer le job
-
-Le YAML est fourni au format bundle. Il ne s'agit pas d'un corps de requête JSON pour l'API Jobs. Les chemins relatifs des notebooks permettent au bundle de déployer le code du dépôt.
-
-Avec la CLI Databricks installée et authentifiée sur le workspace cible, depuis la racine du projet :
-
-```bash
-databricks bundle validate -t dev --var="warehouse_id=VOTRE_WAREHOUSE_ID,dashboard_id=VOTRE_DASHBOARD_ID"
-databricks bundle deploy -t dev --var="warehouse_id=VOTRE_WAREHOUSE_ID,dashboard_id=VOTRE_DASHBOARD_ID"
-databricks bundle run -t dev retail_pipeline --var="warehouse_id=VOTRE_WAREHOUSE_ID,dashboard_id=VOTRE_DASHBOARD_ID"
-```
-
-`validate` contrôle la configuration ; `deploy` crée ou met à jour les ressources du bundle ; `run` lance le job. Ce déploiement crée un job distinct du job construit manuellement, sauf association explicite au job existant.
-
-Une autre possibilité est de recréer les tâches dans l'interface à partir de `resources/retail_pipeline.yml`, en sélectionnant les notebooks importés, le warehouse et le dashboard du workspace cible. Les expressions `${var...}` doivent alors être remplacées par les IDs réels.
-
-Aucun déclencheur ni abonnement de notification n'est configuré. Le job se lance à la demande.
 
 ## Vérification
 
