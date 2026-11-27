@@ -85,7 +85,6 @@ Importer `dashboards/retail.lvdash.json` dans les dashboards Databricks, choisir
 
 Les deux branches, avec et sans doublons, ont été exécutées dans le workspace d'origine ; la boucle par ville et l'actualisation du dashboard ont réussi. Voir [les tests et résultats attendus](docs/validation.md).
 
-Les fichiers du dépôt ont été contrôlés localement : syntaxe Python, lecture YAML et JSON, références entre tâches et totaux des CSV. La configuration du bundle reste à valider et à exécuter dans le workspace cible ; elle n'a pas été déployée depuis ce dossier.
 
 ## Choix et limites
 
