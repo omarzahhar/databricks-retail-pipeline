@@ -39,7 +39,6 @@ La tâche du dashboard utilise `NONE_FAILED` : une branche exclue par la conditi
 | `notebooks/` | 10 notebooks source Databricks, numérotés de 00 à 09 |
 | `data/` | 3 CSV d'exemple |
 | `resources/retail_pipeline.yml` | Tâches, dépendances, boucle et condition du job |
-| `databricks.yml` | Configuration du bundle et variables du workspace cible |
 | `dashboards/retail.lvdash.json` | Requêtes et visualisations du dashboard |
 | `docs/images/` | Captures du dashboard et d'une exécution sans doublons |
 | `docs/validation.md` | Résultats attendus et procédure de test |
