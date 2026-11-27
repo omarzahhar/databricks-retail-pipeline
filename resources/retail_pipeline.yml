@@ -1,0 +1,94 @@
+resources:
+  jobs:
+    retail_pipeline:
+      name: retail_pipeline
+      max_concurrent_runs: 1
+      tasks:
+      - task_key: ingest_customers
+        notebook_task:
+          notebook_path: ../notebooks/01_ingest_customers.sql
+          source: WORKSPACE
+      - task_key: ingest_orders
+        notebook_task:
+          notebook_path: ../notebooks/02_ingest_orders.py
+          source: WORKSPACE
+      - task_key: ingest_sales
+        notebook_task:
+          notebook_path: ../notebooks/03_ingest_sales.py
+          source: WORKSPACE
+      - task_key: join_customers_orders
+        depends_on:
+        - task_key: ingest_customers
+        - task_key: ingest_orders
+        notebook_task:
+          notebook_path: ../notebooks/04_join_customers_orders.py
+          source: WORKSPACE
+      - task_key: for_each_city
+        depends_on:
+        - task_key: join_customers_orders
+        for_each_task:
+          inputs: '{{tasks.join_customers_orders.values.cities}}'
+          concurrency: 1
+          task:
+            task_key: for_each_city_iteration
+            notebook_task:
+              notebook_path: ../notebooks/09_process_orders_city.py
+              source: WORKSPACE
+              base_parameters:
+                city: '{{input}}'
+      - task_key: join_customers_sales
+        depends_on:
+        - task_key: ingest_customers
+        - task_key: ingest_sales
+        notebook_task:
+          notebook_path: ../notebooks/05_join_customers_sales.py
+          source: WORKSPACE
+      - task_key: check_duplicates
+        depends_on:
+        - task_key: join_customers_sales
+        notebook_task:
+          notebook_path: ../notebooks/06_check_duplicates.py
+          source: WORKSPACE
+      - task_key: has_duplicates
+        depends_on:
+        - task_key: check_duplicates
+        condition_task:
+          op: GREATER_THAN
+          left: '{{tasks.check_duplicates.values.duplicate_count}}'
+          right: '0'
+      - task_key: drop_duplicates
+        notebook_task:
+          notebook_path: ../notebooks/07_drop_duplicates.py
+          source: WORKSPACE
+        depends_on:
+        - task_key: has_duplicates
+          outcome: 'true'
+      - task_key: transform_sales_clean
+        depends_on:
+        - task_key: drop_duplicates
+        notebook_task:
+          notebook_path: ../notebooks/08_transform_sales.py
+          source: WORKSPACE
+          base_parameters:
+            source_table: workspace.retail.customers_sales_clean
+      - task_key: transform_sales_direct
+        notebook_task:
+          notebook_path: ../notebooks/08_transform_sales.py
+          source: WORKSPACE
+          base_parameters:
+            source_table: workspace.retail.customers_sales
+        depends_on:
+        - task_key: has_duplicates
+          outcome: 'false'
+      - task_key: refresh_retail_dashboard
+        depends_on:
+        - task_key: for_each_city
+        - task_key: transform_sales_clean
+        - task_key: transform_sales_direct
+        run_if: NONE_FAILED
+        dashboard_task:
+          warehouse_id: ${var.warehouse_id}
+          dashboard_id: ${var.dashboard_id}
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED

@@ -1,0 +1,152 @@
+{
+  "datasets": [
+    {
+      "name": "a8513e07",
+      "displayName": "Commandes par ville",
+      "queryLines": [
+        "SELECT state, montant_total\r\n",
+        "FROM workspace.retail.orders_by_city"
+      ]
+    },
+    {
+      "name": "fbc4e2fa",
+      "displayName": "Ventes par ville",
+      "queryLines": [
+        "SELECT state, montant_total\r\n",
+        "FROM workspace.retail.sales_by_city"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "8ebb0ae0",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "montant-commandes-par-ville",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a8513e07",
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "sum(montant_total)",
+                      "expression": "SUM(`montant_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Montant des commandes par ville**.",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(montant_total)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "montant-ventes-par-ville",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "fbc4e2fa",
+                  "fields": [
+                    {
+                      "name": "state",
+                      "expression": "`state`"
+                    },
+                    {
+                      "name": "sum(montant_total)",
+                      "expression": "SUM(`montant_total`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "**Montant des ventes par ville**",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "state",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(montant_total)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
